@@ -1,6 +1,13 @@
 const config = window.RELAY_PROJECT ?? {};
 function valid(value) { try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) ? u.href : null; } catch { return null; } }
-const live = valid(config.liveUrl) ?? (location.pathname.startsWith('/project/') ? new URL('/', location.origin).href : null), video = valid(config.videoUrl), source = valid(config.sourceUrl);
+const live = location.pathname.startsWith('/project/') ? new URL('/', location.origin).href : valid(config.liveUrl), video = valid(config.videoUrl), source = valid(config.sourceUrl);
+if (config.liveVerified) {
+  document.querySelector('.availability strong').textContent = 'Real Gemini tool calling and the complete task flow have been verified.';
+  const count = document.querySelector('.proof-list > div:last-child');
+  count.querySelector('strong').textContent = '1'; count.querySelector('span').textContent = 'Live Gemini task verified through memory, approval, file creation and outbox';
+  const image = document.querySelector('.hero-visual img'); image.src = 'dashboard-live.png'; image.alt = 'Relay running live Gemini with a completed real coding-agent verification task';
+  document.querySelector('.visual-caption').textContent = 'Real dashboard · verified live Gemini task';
+}
 if (live) { const link = document.getElementById('live-link'); link.href = live; link.hidden = false; document.getElementById('live-state').textContent = 'A live dashboard URL is configured. Availability depends on its server.'; }
 if (video) { const link = document.getElementById('video-link'); link.href = video; link.hidden = false; document.getElementById('video-pending').hidden = true; document.getElementById('video-copy').textContent = 'A walkthrough of the architecture and complete agent flow.'; }
 if (source) document.getElementById('source-nav').href = source;

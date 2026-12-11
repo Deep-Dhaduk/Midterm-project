@@ -6,7 +6,9 @@ The browser suite checks login, memory from a task, file approval/inspection, ti
 
 Verification boundaries:
 
-- A real Gemini call requires the user's key. The SDK adapter test uses an injected client; it does not establish live account access or quota.
+- A real Gemini authentication/function-calling request passed using the user's key stored locally. One complete live task saved a memory, proposed an exact sample file, received approval, created the file and produced an outbox response. See `artifacts/live-verification.json`. This verifies the account/model at that time, not future quota availability.
 - Offline mode is a clearly labeled deterministic fixture.
 - Docker was unavailable, so the image configuration was not built here.
 - A static showcase deployment is separate from the live agent server.
+
+The public HTTPS project page, source archive download, secure dashboard login and authenticated API also passed a Chrome smoke check. `dashboard-live.png` captures the actual live service. Other screenshots show deterministic offline data.

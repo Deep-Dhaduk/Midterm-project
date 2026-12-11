@@ -97,6 +97,9 @@ Browser tests use installed Chrome and an isolated server/database on port 3101.
 - [Submission checklist](docs/SUBMISSION.md)
 - [Validation record](docs/VALIDATION.md)
 - [Desktop](artifacts/dashboard-desktop.png) / [mobile](artifacts/dashboard-mobile.png) screenshots
+- [Actual live Gemini dashboard](artifacts/dashboard-live.png) and [controlled live task evidence](artifacts/live-verification.json)
+
+Live Gemini authentication/function calling and a complete task through memory, reviewed file approval, file creation and outbox have been verified. The public HTTPS project page, archive download, secure login and authenticated API also passed. See the validation record for limits. Re-run `npm.cmd run verify:live` against your own running server for a controlled integration check; it creates the known `verification/hello.py` file and a non-private verification memory.
 
 `artifacts/relay-source.tar.gz` contains source, templates, tests, docs and screenshots; it excludes keys, databases and installed packages. Export evidence from the dashboard's About page for a JSON snapshot; inspect it before sharing because it contains prompts, memories and results.
 

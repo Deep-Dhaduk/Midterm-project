@@ -52,6 +52,8 @@ export function createServer({ harness, token = '', secure = false, sourceUrl = 
           'favicon.svg': ['public/favicon.svg', 'image/svg+xml'],
           'dashboard-desktop.png': ['artifacts/dashboard-desktop.png', 'image/png'],
           'dashboard-mobile.png': ['artifacts/dashboard-mobile.png', 'image/png'],
+          'dashboard-live.png': ['artifacts/dashboard-live.png', 'image/png'],
+          'live-verification.json': ['artifacts/live-verification.json', 'text/plain; charset=utf-8'],
           'architecture.svg': ['artifacts/architecture.svg', 'image/svg+xml'],
           'validation.txt': ['artifacts/validation.txt', 'text/plain; charset=utf-8'],
           'relay-source.tar.gz': ['artifacts/relay-source.tar.gz', 'application/gzip'],

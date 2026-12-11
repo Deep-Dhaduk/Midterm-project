@@ -8,7 +8,9 @@ Browser flow verified login, task submission, persistent memory, exact-payload f
 approval, workspace file inspection, scheduled work after closing the first page,
 outbox delivery/read receipt, 390px layout overflow check, and logout.
 
-Screenshots use deterministic demo data. No live Gemini key was supplied.
-Gemini adapter shape and thought-signature preservation were tested with a mock SDK
-client. Real model/account/quota validation remains pending the user's key.
+Public HTTPS smoke check: project page, archive download, secure login and API passed.
+Live Gemini authentication/function-call request: passed using the user's local key.
+Live task: inbox → Gemini tools → memory → reviewed file approval → file → outbox passed.
+Live task evidence: artifacts/live-verification.json (controlled non-private test data).
+dashboard-live.png shows the real Gemini service; other screenshots use offline data.
 Docker is not installed in this workspace; image build remains unverified.

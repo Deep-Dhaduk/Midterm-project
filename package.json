@@ -14,6 +14,7 @@
     "test:browser": "playwright test",
     "models": "node --env-file-if-exists=.env scripts/models.js",
     "verify:gemini": "node --env-file-if-exists=.env scripts/verify-gemini.js",
+    "verify:live": "node --env-file-if-exists=.env scripts/verify-live.js",
     "tunnel": "node --env-file-if-exists=.env scripts/tunnel.js",
     "prepare:tunnel": "node scripts/prepare-tunnel.js",
     "package": "node scripts/package.js",
