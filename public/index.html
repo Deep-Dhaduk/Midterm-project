@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relay — an always-on personal agent with durable tasks, timers, memory and human approval.">
+  <title>Relay · Personal Agent</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="login" class="login-wrap" hidden>
+    <form id="login-form" class="login-card">
+      <div class="brand-mark">r</div><p class="eyebrow">YOUR PERSONAL AGENT</p><h1>Welcome to Relay.</h1>
+      <p>Enter your dashboard token to open your workspace.</p>
+      <label for="token">Dashboard token</label><input id="token" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">Open workspace</button><p id="login-error" role="alert"></p><a href="/project/" class="text-link">View project and source artifacts</a>
+    </form>
+  </div>
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">r</span>relay<span class="brand-period">.</span></a>
+      <p class="sidebar-label">PERSONAL WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a href="#overview" data-view="overview"><span class="nav-icon" aria-hidden="true">◈</span> Overview</a>
+        <a href="#inbox" data-view="inbox"><span class="nav-icon" aria-hidden="true">▤</span> Inbox <span id="inbox-count" class="nav-count" aria-hidden="true"></span></a>
+        <a href="#timers" data-view="timers"><span class="nav-icon" aria-hidden="true">◷</span> Timers</a>
+        <a href="#memory" data-view="memory"><span class="nav-icon" aria-hidden="true">◇</span> Memory</a>
+        <a href="#approvals" data-view="approvals"><span class="nav-icon" aria-hidden="true">⊙</span> Approvals <span id="approval-count" class="nav-count amber" aria-hidden="true"></span></a>
+        <a href="#outbox" data-view="outbox"><span class="nav-icon" aria-hidden="true">▱</span> Outbox</a>
+        <a href="#workspace" data-view="workspace"><span class="nav-icon" aria-hidden="true">⌘</span> Workspace</a>
+      </nav>
+      <div class="sidebar-bottom"><a href="#about" data-view="about">About this project</a><div class="worker-card"><span id="worker-dot" class="status-dot"></span><div><strong id="worker-label">Connecting</strong><small id="heartbeat">Waiting for heartbeat</small></div></div></div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar"><div><span class="workspace-name">Personal workspace</span><span class="slash">/</span><span id="breadcrumb">Overview</span></div><div class="top-actions"><span id="mode-badge" class="badge">Connecting</span><button id="logout" class="quiet" hidden>Sign out</button><span class="avatar" title="Deep Dhaduk">DD</span></div></header>
+      <main id="main" tabindex="-1"></main>
+      <footer>RELAY <span>Built to keep things moving.</span><a href="#about">Architecture &amp; artifacts</a></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="detail-dialog"><div class="dialog-top"><h2 id="dialog-title">Details</h2><button id="close-dialog" class="quiet" aria-label="Close details">Close</button></div><div id="dialog-content"></div></dialog>
+</body>
+</html>

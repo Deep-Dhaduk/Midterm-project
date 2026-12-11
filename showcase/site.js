@@ -1,0 +1,19 @@
+const config = window.RELAY_PROJECT ?? {};
+function valid(value) { try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) ? u.href : null; } catch { return null; } }
+const live = valid(config.liveUrl) ?? (location.pathname.startsWith('/project/') ? new URL('/', location.origin).href : null), video = valid(config.videoUrl), source = valid(config.sourceUrl);
+if (live) { const link = document.getElementById('live-link'); link.href = live; link.hidden = false; document.getElementById('live-state').textContent = 'A live dashboard URL is configured. Availability depends on its server.'; }
+if (video) { const link = document.getElementById('video-link'); link.href = video; link.hidden = false; document.getElementById('video-pending').hidden = true; document.getElementById('video-copy').textContent = 'A walkthrough of the architecture and complete agent flow.'; }
+if (source) document.getElementById('source-nav').href = source;
+const stages = [
+  ['INBOX', 'inbox.received\nTask: Read the sample CSV and create summarize.py\n\nstatus: queued\nsource: web\ndurability: SQLite transaction committed'],
+  ['WORKER + GEMINI', 'worker.claimed\nagent.thinking\n\ntool: read_file("examples/sales.csv")\nresult: actual CSV contents\nnext: Gemini proposes write_file("summarize.py", code)'],
+  ['PERMISSION GATE', 'permission.requested\nstatus: waiting_approval\n\nHuman reviews the exact filename and code.\nApprove: commit the stored payload once.\nDeny: skip the write and return a denial to Gemini.'],
+  ['OUTBOX', 'tool.completed\nagent.thinking\noutbox.queued\n\nThe result persists until the dashboard receives it.\nDelivery and read receipts are recorded separately.']
+];
+document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+  const step = Number(button.dataset.step);
+  document.querySelectorAll('[data-step]').forEach(el => { el.classList.toggle('selected', el === button); el.setAttribute('aria-pressed', String(el === button)); });
+  document.getElementById('trace-stage').textContent = stages[step][0];
+  document.getElementById('trace-text').textContent = stages[step][1];
+}));
+

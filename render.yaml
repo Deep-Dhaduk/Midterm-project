@@ -1,0 +1,33 @@
+# Blueprint for an always-running service with a persistent disk.
+# The Starter service/disk can incur charges; review Render pricing before deploying.
+services:
+  - type: web
+    name: relay-personal-agent
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: relay-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 3000
+      - key: DATA_DIR
+        value: /app/data
+      - key: AGENT_MODE
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DASHBOARD_TOKEN
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: true
+      - key: VIDEO_URL
+        sync: false
+      - key: SOURCE_URL
+        value: https://github.com/Deep-Dhaduk/Midterm-project

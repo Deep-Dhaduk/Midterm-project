@@ -1,0 +1,14 @@
+Relay validation
+
+Syntax: npm run check — passed.
+Backend/integration: npm test — 12 passed, 0 failed.
+Chrome browser: npm run test:browser — 2 passed, 0 failed.
+
+Browser flow verified login, task submission, persistent memory, exact-payload file
+approval, workspace file inspection, scheduled work after closing the first page,
+outbox delivery/read receipt, 390px layout overflow check, and logout.
+
+Screenshots use deterministic demo data. No live Gemini key was supplied.
+Gemini adapter shape and thought-signature preservation were tested with a mock SDK
+client. Real model/account/quota validation remains pending the user's key.
+Docker is not installed in this workspace; image build remains unverified.
